@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  min-height: 100vh;
+  padding: 2rem;
+  background-color: #f4f6f8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+input {
+  display: block;
+  margin: 1.5rem auto 0;
+  min-width: 260px;
+  padding: 10px 12px;
+  border: 1px solid #d5dae0;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.card {
+  position: relative;
+  width: 200px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+}
+
+.card .id {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #888;
+  background: #f0f0f0;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.card .sprite {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-top: 12px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+  image-rendering: pixelated;
+}
+
+.card .name {
+  margin: 12px 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2c3e50;
+  text-transform: capitalize;
+  text-align: center;
+}
+
+h1 {
+  text-align: center;
+  width: 100%;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #2c3e50;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.loading-container {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(244, 246, 248, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-image {
+  width: 200px;
+  height: auto;
+  max-width: 80vw;
 }
