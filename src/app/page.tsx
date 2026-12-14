@@ -7,14 +7,16 @@ import { fetchPokemonList, type Pokemon } from "@/lib/pokemon";
 export default function Home() {
   const [pokemons, setPokemons] = useState<Pokemon[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     async function loadPokemons() {
       try {
         setPokemons(await fetchPokemonList());
-      } catch (error) {
-        console.error("Erreur :", error);
-        setPokemons([]);
+        setError("");
+      } catch (loadError) {
+        console.error("Error:", loadError);
+        setError("Unable to load Pokemon. Check your connection and try again.");
       } finally {
         setLoading(false);
       }
@@ -25,14 +27,25 @@ export default function Home() {
 
   if (loading) {
     return (
-      <div className="loading-container">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="loading-image"
-          src="/Disk@1x-1.0s-200px-200px.gif"
-          alt="Chargement"
-        />
-      </div>
+      <main className="loading-container" aria-live="polite">
+        <div className="loader" aria-label="Loading Pokemon">
+          <div className="pokeball-loader" />
+          <p>Loading Pokedex...</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="loading-container">
+        <div className="error-state">
+          <p>{error}</p>
+          <button type="button" onClick={() => window.location.reload()}>
+            Try again
+          </button>
+        </div>
+      </main>
     );
   }
 
